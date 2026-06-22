@@ -1,5 +1,7 @@
-const mysql = require("mysql2");
-require("dotenv").config();
+import mysql from "mysql2";
+
+import dotenv from "dotenv";
+dotenv.config();
 
 // Database connection pool setup
 const dbConnection = mysql.createPool({
@@ -158,4 +160,5 @@ async function createIndexes() {
   console.log("⚡ Performance optimization indexes verified and active!");
 }
 
-module.exports = dbConnection.promise();
+// Add this instead:
+export default dbConnection.promise();
