@@ -105,27 +105,14 @@ async function initializeDatabase() {
       "🚀 Student Registration System structural framework created successfully!",
     );
 
-    // Seed Default Admin (admin/admin123) and optimization matrix
-    await seedDefaultAdmin();
+    
     await createIndexes();
   } catch (error) {
     console.log("❌ Database schema initialization failed:", error);
   }
 }
 
-// Default Admin account deployment (Password: admin123 hashed using bcrypt)
-async function seedDefaultAdmin() {
-  const seedQuery = `
-    INSERT INTO admins (username, password, role) 
-    VALUES ('admin', 'admin123', 'admin')
-    ON DUPLICATE KEY UPDATE username=username;
-  `;
-  return new Promise((resolve) => {
-    dbConnection.execute(seedQuery, () => {
-      resolve();
-    });
-  });
-}
+
 
 // Optimization Index Execution Matrix
 async function createIndexes() {
