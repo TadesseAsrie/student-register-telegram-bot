@@ -114,6 +114,7 @@ A full-stack Student Registration System that allows students to register throug
 - Multi-language Support
 - Student Photo Upload
 - Role-Based Permissions
+- and deploy the system 
 
 
 ---
